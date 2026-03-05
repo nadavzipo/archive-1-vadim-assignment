@@ -1,0 +1,28 @@
+# Terraform Configuration Example
+# Copy this file to terraform.tfvars and fill in your actual values
+
+# Get your DigitalOcean API Token from: https://cloud.digitalocean.com/account/api/tokens
+do_token = "dop_v1_YOUR_API_TOKEN_HERE"
+
+# Your SSH public key (copy the contents of ~/.ssh/id_rsa.pub)
+# Get it with: cat ~/.ssh/id_rsa.pub
+ssh_public_key = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAAB... your-email@example.com"
+
+# Application configuration
+droplet_name = "skypulse-app"
+region       = "nyc3"  # Options: nyc1, nyc3, sfo1, sfo2, sfo3, lon1, ams3, fra1, sgp1, blr1, tor1, syd1
+droplet_size = "s-1vcpu-1gb"  # Starting size, can upgrade later
+
+# Backup configuration
+enable_backups = false  # Set to true to enable automated backups
+
+# GitHub repository
+github_repo = "https://github.com/YOUR_USERNAME/platform-engineer-home-assignment-main.git"
+
+# SSH access configuration
+# IMPORTANT: Replace "0.0.0.0/0" with your actual IP address for security!
+# Get your IP with: curl -s https://api.ipify.org
+allowed_ssh_ips = ["0.0.0.0/0"]  # Example: ["192.168.1.1/32", "203.0.113.5/32"]
+
+# Tags for organization
+tags = ["skypulse", "production", "nodejs"]
